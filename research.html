@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — Adelie Louet</title>
+<meta name="description" content="Small molecules for intrinsically disordered proteins: binding paths, sequence-based prediction, tau modifications, and coarse-grained backmapping.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="site-title" href="index.html">Adelie Louet</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="about.html">About me</a>
+  </nav>
+</header>
+
+<main>
+
+  <p class="kicker">Small molecules for intrinsically disordered proteins</p>
+  <h1 class="title">Drugging the undruggable</h1>
+
+  <div class="link-row">
+    <a href="https://github.com/louetadelie1">GitHub</a>
+    <a href="https://www.linkedin.com/in/adelielouet/">LinkedIn</a>
+    <a href="https://doi.org/10.1021/jacs.6c05891">JACS paper</a>
+  </div>
+  <p class="tagline">Molecular dynamics, Markov state models and machine learning.</p>
+
+
+  <h2 class="lead">Most disease-linked proteins have no pocket for a drug to sit in.</h2>
+  <p>
+    Around a third of human proteins are intrinsically disordered: they have no fixed shape, and keep
+    switching between thousands of conformations. Many of them, such as amyloid-β and tau in Alzheimer's
+    disease, are central to disease, but drug discovery has largely given up on them. The standard tools,
+    docking a molecule into a well-defined pocket, assume a structure that simply isn't there.
+  </p>
+  <p>
+    My work asks how small molecules bind to these proteins anyway, and how to turn that into something
+    predictive enough to design drugs with.
+  </p>
+
+  <section id="binding-paths">
+    <span class="label">Paper 1</span>
+    <h2>Binding without docking</h2>
+    <p class="ref">
+      A. Louet, G. Hummer, M. Vendruscolo.
+      <em>Binding without Docking: Small-Molecule Binding Paths on Disordered Proteins.</em>
+      J. Am. Chem. Soc. 148, 42969–42980 (2026).
+      <a href="https://doi.org/10.1021/jacs.6c05891">doi:10.1021/jacs.6c05891</a> ·
+      <a href="https://github.com/louetadelie1/MSM">code</a>
+    </p>
+    <p>
+      On a disordered protein a ligand doesn't settle into one site. It slides and hops across the surface,
+      making many weak, transient contacts. Instead of looking for a pocket, I describe binding as a
+      <em>path</em>: from molecular dynamics simulations I build a Markov state model of which residues
+      the ligand is touching and how it moves between them. The resulting network shows where the ligand
+      prefers to sit, how it travels between sites, and how tightly it binds overall, and it identifies
+      the regions of a disordered protein that are actually druggable.
+    </p>
+
+    <figure>
+      <img src="images/msm_simu_time.png" alt="A small molecule moving over the surface of amyloid-beta, and the binding-state networks it traces out over simulation time" width="1800" height="1308" loading="lazy">
+      <figcaption>A ligand hopping across amyloid-β (top), traced as a path through the network of binding states (middle, bottom) as the simulation runs.</figcaption>
+    </figure>
+  </section>
+
+  <section id="sequence-encodes-paths">
+    <span class="label">Paper 2</span>
+    <h2>Does the sequence encode the binding paths?</h2>
+    <p class="ref">
+      A. Louet, G. Hummer, M. Vendruscolo.
+      <em>Does the sequence of a disordered protein encode small molecule binding paths?</em>
+      bioRxiv (2026).
+      <a href="https://doi.org/10.64898/2026.05.20.726646">doi:10.64898/2026.05.20.726646</a>
+    </p>
+    <p>
+      If binding paths were set by each ligand, every new molecule would need its own simulation. Comparing
+      Markov state models for chemically different ligands on Aβ42 and on the C-terminal region of
+      α-synuclein, I found that the most populated binding paths are largely shared between ligands, and
+      survive changes in pH and temperature. The hotspots are set by the protein ensemble, not by the
+      ligand, which means they can be targeted directly. Building on this, I combined a sequence-based model
+      with ensemble docking to screen 1.66 million compounds against Aβ42, and nominated 19 candidates for
+      experimental testing.
+    </p>
+
+    <figure>
+      <img src="images/binding_paths_idps.png" alt="Binding path networks for thirteen disordered proteins, including amyloid-beta, alpha-synuclein, FUS, tau and TDP-43" width="2400" height="856" loading="lazy">
+      <figcaption>Binding path networks for thirteen disordered proteins, from Aβ42 and α-synuclein to tau and TDP-43. Each circle is a binding state, sized by how often the ligand occupies it.</figcaption>
+    </figure>
+  </section>
+
+  <section id="tau">
+    <span class="label">Paper 3</span>
+    <h2>How chemical tags reshape tau</h2>
+    <p class="ref">
+      A. Louet, J. F. M. Stuke, L. M. Pietrek, M. Vendruscolo, G. Hummer.
+      <em>Tau phosphorylation and acetylation shift the balance between intramolecular and intermolecular
+      interactions in condensates.</em>
+      <a href="https://github.com/louetadelie1/tau">code</a> ·
+      <a href="https://doi.org/10.5281/zenodo.24374170">data</a>
+    </p>
+    <p>
+      In Alzheimer's disease tau is covered in chemical tags, mainly phosphate and acetyl groups. Using
+      all-atom simulations of a tau fragment in seven modification states, both as single chains and in
+      60-chain condensates, I found that phosphorylation and acetylation both compact tau, but by
+      different routes. Acetylation removes positive charges and switches off long-range repulsion.
+      Phosphorylation works as a polyampholyte: the new phosphates form salt bridges with the remaining
+      basic residues and cross-link distant parts of the chain. Heavily modified chains fold onto
+      themselves and make fewer contacts with their neighbours, which suggests that the <em>pattern</em>
+      of modifications, more than their number, decides whether tau condenses, stays isolated or aggregates.
+    </p>
+    <figure>
+      <img src="images/tau_condensates.png" alt="Snapshots of 60-chain tau condensates in seven modification states" width="1800" height="889" loading="lazy">
+      <figcaption>60-chain tau condensates in the seven modification states. Heavily phosphorylated and acetylated condensates contract into denser slabs.</figcaption>
+    </figure>
+  </section>
+
+  <section id="sequence">
+    <span class="label">Machine learning</span>
+    <h2>Predicting binding paths from sequence</h2>
+    <p class="ref">
+      A. Louet, H. Lam, G. Hummer, M. Vendruscolo.
+      <em>Sequence-Based Predictions of Small Molecule Binding Paths.</em>
+      <a href="https://github.com/louetadelie1/sequence_to_binding_paths">code</a>
+    </p>
+    <p>
+      Simulating every protein–ligand pair is too expensive to screen with. So I trained a neural network
+      (an MLP) to predict binding paths directly from the protein sequence, using protein language model
+      embeddings (ESM-2) and predicted distances from Boltz-2, on about 15,000 probe simulations. It scores
+      every group of three nearby residues by how often a ligand would sit there, then clusters the best ones
+      into pockets along the path and links them into a network, with no structure or trajectory needed.
+    </p>
+    <figure>
+      <img src="images/mlp_schema.png" alt="Model schematic: the protein sequence gives ESM-2 embeddings and predicted C-alpha distances; for each residue triplet these are fed to an MLP that predicts its equilibrium population" width="2400" height="594" loading="lazy">
+      <figcaption>The model: ESM-2 embeddings of the sequence and predicted Cα distances describe each triplet of residues (i, j, k), and an MLP predicts how often a ligand sits there (P<sub>eq</sub>).</figcaption>
+    </figure>
+  </section>
+
+  <section id="current">
+    <span class="label">Now · RIKEN, Tokyo</span>
+    <h2>Rebuilding atoms from coarse-grained simulations</h2>
+    <p class="ref">
+      Builds on: P. J. Stansfeld, M. S. P. Sansom.
+      <em>From Coarse Grained to Atomistic: A Serial Multiscale Approach to Membrane Protein Simulations.</em>
+      J. Chem. Theory Comput. 7, 1157–1166 (2011).
+      <a href="https://doi.org/10.1021/ct100569y">doi:10.1021/ct100569y</a> ·
+      J. Ugarte La Torre, Y. Sugita. <em>CGBack.</em>
+      J. Chem. Inf. Model. 65, 9974 (2025).
+      <a href="https://doi.org/10.1021/acs.jcim.5c01281">doi:10.1021/acs.jcim.5c01281</a>
+    </p>
+    <p>
+      Simulating a protein atom by atom is accurate but slow: you can only afford microseconds and a handful
+      of molecules. So the field uses coarse-grained models that replace every few atoms with one bead,
+      buying roughly a thousandfold speedup at the cost of all chemical detail. The usual workflow is to run
+      cheap and coarse, then rebuild the atoms afterwards for the parts you care about. That rebuilding step
+      is the weak link: current tools are slow and introduce geometry errors.
+    </p>
+    <p>
+      A recent machine-learning tool, CGBack, does the rebuilding much better, but only from the crudest
+      representation, one bead per amino acid. I'm retraining it for Martini, the coarse-grained model most
+      people actually use, and extending it to handle phosphorylation and acetylation, the chemical tags
+      that go wrong in disease. Neither exists today.
+    </p>
+    <p>
+      The payoff is a question my tau paper couldn't answer: when tau clumps together, do these tags stop
+      the molecules from meeting, or stop them from locking together once they've met? Telling those apart
+      needs hundreds of rebuilt structures, which is only affordable if the rebuilding is fast and correct.
+    </p>
+    <p>
+      I'm doing this at the RIKEN Theoretical Molecular Science Laboratory in Tokyo, Japan, under the supervision of Dr. Yuji Sugita.
+    </p>
+    <figure>
+      <img src="images/cgback.jpg" alt="Schematic of CGBack: a coarse-grained bead is expanded back into its backbone and side-chain atoms by a learned model" width="1280" height="788" loading="lazy">
+      <figcaption>How CGBack rebuilds atoms: each coarse-grained bead (a) is expanded into its backbone and side-chain atoms by a learned function (b). From Ugarte La Torre &amp; Sugita, J. Chem. Inf. Model. 2025.</figcaption>
+    </figure>
+  </section>
+
+  <div class="contact">
+    <h3>Contact</h3>
+    <p><strong>Adelie Louet</strong></p>
+    <p>Yusuf Hamied Department of Chemistry, University of Cambridge</p>
+    <p>Max Planck Institute of Biophysics, Frankfurt</p>
+    <p><a href="mailto:al2108@cam.ac.uk"><strong><em>al2108@cam.ac.uk</em></strong></a></p>
+    <p><a href="https://github.com/louetadelie1">GitHub</a> · <a href="https://www.linkedin.com/in/adelielouet/">LinkedIn</a></p>
+  </div>
+
+</main>
+
+</body>
+</html>
